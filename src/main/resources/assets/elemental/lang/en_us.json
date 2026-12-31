@@ -1,0 +1,21 @@
+{
+ "itemGroup.elemental": "Elemental",
+ "item.elemental.fire_sword": "Fire Sword",
+ "item.elemental.fire_staff": "Fire Staff",
+ "item.elemental.fire_helmet": "Fire Helmet",
+ "item.elemental.fire_chestplate": "Fire Chestplate",
+ "item.elemental.fire_leggings": "Fire Leggings",
+ "item.elemental.fire_boots": "Fire Boots",
+ "item.elemental.ice_sword": "Ice Sword",
+ "item.elemental.ice_staff": "Ice Staff",
+ "item.elemental.ice_helmet": "Ice Helmet",
+ "item.elemental.ice_chestplate": "Ice Chestplate",
+ "item.elemental.ice_leggings": "Ice Leggings",
+ "item.elemental.ice_boots": "Ice Boots",
+ "item.elemental.lightning_sword": "Lightning Sword",
+ "item.elemental.lightning_staff": "Lightning Staff",
+ "item.elemental.lightning_helmet": "Lightning Helmet",
+ "item.elemental.lightning_chestplate": "Lightning Chestplate",
+ "item.elemental.lightning_leggings": "Lightning Leggings",
+ "item.elemental.lightning_boots": "Lightning Boots"
+}

@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "D D",
+  "DXD",
+  "DDD"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:packed_ice"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "id": "elemental:ice_chestplate",
+  "count": 1
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "itemGroup.elemental": "Стихии",
+ "item.elemental.fire_sword": "Огненный меч",
+ "item.elemental.fire_staff": "Огненный посох",
+ "item.elemental.fire_helmet": "Огненный шлем",
+ "item.elemental.fire_chestplate": "Огненный нагрудник",
+ "item.elemental.fire_leggings": "Огненные поножи",
+ "item.elemental.fire_boots": "Огненные ботинки",
+ "item.elemental.ice_sword": "Ледяной меч",
+ "item.elemental.ice_staff": "Ледяной посох",
+ "item.elemental.ice_helmet": "Ледяной шлем",
+ "item.elemental.ice_chestplate": "Ледяной нагрудник",
+ "item.elemental.ice_leggings": "Ледяные поножи",
+ "item.elemental.ice_boots": "Ледяные ботинки",
+ "item.elemental.lightning_sword": "Грозовой меч",
+ "item.elemental.lightning_staff": "Грозовой посох",
+ "item.elemental.lightning_helmet": "Грозовой шлем",
+ "item.elemental.lightning_chestplate": "Грозовой нагрудник",
+ "item.elemental.lightning_leggings": "Грозовые поножи",
+ "item.elemental.lightning_boots": "Грозовые ботинки"
+}
