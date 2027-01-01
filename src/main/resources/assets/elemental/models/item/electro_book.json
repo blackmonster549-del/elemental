@@ -1,1 +1,6 @@
-{"parent": "minecraft:item/generated", "textures": {"layer0": "elemental:item/electro_book"}}
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "elemental:item/electro_book"
+ }
+}
