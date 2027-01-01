@@ -49,6 +49,8 @@ public class ArmorModels {
                                     PartPose.offsetAndRotation(side * 5.5F, -6.0F + i * 2, -1, 0.55F - i * 0.25F, 0, 0));
                         }
                     }
+                    default -> box(head, "crest" + n, -1, -3, -1, 2, 3, 2,
+                            PartPose.offsetAndRotation(side * 5.0F, -7, -1, 0, 0, side * 0.25F));
                 }
             }
             if (element == Element.ICE) box(head, "crown", -1, -5, -1, 2, 5, 2, PartPose.offset(0, -8.5F, -4));
