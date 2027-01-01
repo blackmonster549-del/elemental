@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "D D",
+  "X X"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:blaze_powder"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "id": "elemental:fire_boots",
+  "count": 1
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "D D",
+  "DXD",
+  "DDD"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:blaze_powder"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "id": "elemental:fire_chestplate",
+  "count": 1
+ }
+}
