@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "D D",
+  "DXD",
+  "DDD"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:copper_ingot"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "id": "elemental:lightning_chestplate",
+  "count": 1
+ }
+}
