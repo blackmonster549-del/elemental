@@ -2,6 +2,13 @@
  "values": [
   "elemental:fire_helmet",
   "elemental:ice_helmet",
-  "elemental:lightning_helmet"
+  "elemental:lightning_helmet",
+  "elemental:water_helmet",
+  "elemental:earth_helmet",
+  "elemental:tech_helmet",
+  "elemental:warrior_helmet",
+  "elemental:ranger_helmet",
+  "elemental:mage_helmet",
+  "elemental:rogue_helmet"
  ]
 }

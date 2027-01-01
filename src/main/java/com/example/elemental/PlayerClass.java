@@ -5,7 +5,15 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 
 public enum PlayerClass {
-    WARRIOR, RANGER, MAGE, ROGUE;
+    WARRIOR(Element.WARRIOR), RANGER(Element.RANGER), MAGE(Element.MAGE), ROGUE(Element.ROGUE),
+    PYRO(Element.FIRE), HYDRO(Element.WATER), CRYO(Element.ICE), ELECTRO(Element.LIGHTNING),
+    TERRA(Element.EARTH), TECHNO(Element.TECH);
+
+    public final Element element;
+
+    PlayerClass(Element element) {
+        this.element = element;
+    }
 
     private static final String KEY = "elemental_class";
 

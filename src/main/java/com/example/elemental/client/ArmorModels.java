@@ -43,22 +43,53 @@ public class ArmorModels {
                         box(head, "back" + n, -1, -5, -1, 2, 5, 2,
                                 PartPose.offsetAndRotation(side * 3.0F, -8.5F, 3, -0.3F, 0, side * 0.25F));
                     }
+                    case WATER -> box(head, "fin" + n, -0.5F, -4, -1, 1, 5, 6,
+                            PartPose.offsetAndRotation(side * 5.2F, -5, 0, -0.3F, side * 0.35F, 0));
+                    case EARTH -> {
+                        box(head, "antler" + n, -0.5F, -6, -0.5F, 1, 6, 1,
+                                PartPose.offsetAndRotation(side * 4.0F, -8, 0, 0, 0, side * 0.5F));
+                        box(head, "branch" + n, -0.5F, -3, -0.5F, 1, 3, 1,
+                                PartPose.offsetAndRotation(side * 6.0F, -11, 0, 0, 0, side * 1.2F));
+                    }
+                    case TECH -> {
+                        box(head, "ear" + n, -1, -2, -2, 2, 4, 4, PartPose.offset(side * 5.5F, -4, 0));
+                        box(head, "antenna" + n, -0.5F, -6, -0.5F, 1, 6, 1,
+                                PartPose.offsetAndRotation(side * 5.5F, -6, 1, -0.3F, 0, 0));
+                    }
+                    case WARRIOR -> box(head, "horn" + n, -1, -4, -1, 2, 4, 2,
+                            PartPose.offsetAndRotation(side * 5.0F, -6, 0, 0, 0, side * 1.0F));
+                    case RANGER -> box(head, "feather" + n, -0.5F, -5, 0, 1, 5, 2,
+                            PartPose.offsetAndRotation(side * 5.2F, -6, 1, -0.7F, 0, 0));
                     case LIGHTNING -> {
                         for (int i = 0; i < 3; i++) {
                             box(head, "wing" + n + i, -0.5F, -1, 0, 1, 2, 7 - i,
                                     PartPose.offsetAndRotation(side * 5.5F, -6.0F + i * 2, -1, 0.55F - i * 0.25F, 0, 0));
                         }
                     }
+                    default -> {}
                 }
             }
+            if (element == Element.MAGE) {
+                box(head, "brim", -4, -1, -4, 8, 1, 8, PartPose.offset(0, -9, 0));
+                box(head, "cone", -3, -4, -3, 6, 4, 6, PartPose.offset(0, -10, 0));
+                box(head, "peak", -1.5F, -4, -1.5F, 3, 4, 3,
+                        PartPose.offsetAndRotation(0, -13.5F, 0.5F, -0.4F, 0, 0));
+            }
+            if (element == Element.ROGUE || element == Element.RANGER) {
+                box(head, "hood", -4, -2, -5, 8, 2, 2, PartPose.offset(0, -8, 0));
+                box(head, "tail", -2, 0, 0, 4, 5, 2, PartPose.offsetAndRotation(0, -8, 4.5F, 0.5F, 0, 0));
+            }
+            if (element == Element.TECH) box(head, "visor", -4, -1, -0.5F, 8, 2, 1, PartPose.offset(0, -4, -5));
             if (element == Element.ICE) box(head, "crown", -1, -5, -1, 2, 5, 2, PartPose.offset(0, -8.5F, -4));
-            if (element != Element.ICE) box(head, "crest", -0.5F, -2, -4, 1, 2, 8, PartPose.offset(0, -8.5F, 0));
+            if (element == Element.FIRE || element == Element.LIGHTNING || element == Element.WARRIOR) box(head, "crest", -0.5F, -2, -4, 1, 2, 8, PartPose.offset(0, -8.5F, 0));
         }
         if (slot == EquipmentSlot.CHEST) {
             box(rightArm, "pauldron", -4.5F, -4, -3, 6, 4, 6, PartPose.ZERO);
             box(leftArm, "pauldron", -1.5F, -4, -3, 6, 4, 6, PartPose.ZERO);
             box(body, "core", -2, 2, -4, 4, 4, 1, PartPose.ZERO);
-            if (element != Element.LIGHTNING) {
+            if (element == Element.TECH) box(body, "pack", -3, 1, 2.5F, 6, 8, 3, PartPose.ZERO);
+            if (element == Element.FIRE || element == Element.ICE || element == Element.EARTH
+                    || element == Element.WATER) {
                 float h = element == Element.FIRE ? 3 : 5;
                 box(rightArm, "spike", -1, -h, -1, 2, h, 2,
                         PartPose.offsetAndRotation(-2.5F, -4, 0, 0, 0, -0.45F));

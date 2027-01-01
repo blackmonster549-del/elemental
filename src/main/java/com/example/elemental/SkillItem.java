@@ -36,6 +36,7 @@ public class SkillItem extends Item {
                 player.displayClientMessage(Component.translatable("message.elemental.wrong_class"), true);
             } else if (skill.cast(server)) {
                 server.swing(hand, true);
+                Fx.cast(server, playerClass);
                 server.getCooldowns().addCooldown(this, cooldown);
             }
         }

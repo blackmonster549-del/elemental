@@ -41,11 +41,13 @@ public class Combat {
     public static void magic(ServerPlayer player, LivingEntity target, float damage) {
         target.invulnerableTime = 0;
         target.hurt(player.damageSources().indirectMagic(player, player), damage);
+        Fx.hit(player, target);
     }
 
     public static void melee(ServerPlayer player, LivingEntity target, float damage) {
         target.invulnerableTime = 0;
         target.hurt(player.damageSources().playerAttack(player), damage);
+        Fx.hit(player, target);
     }
 
     public static void particles(ServerPlayer player, ParticleOptions type, Vec3 at, int count, double spread) {

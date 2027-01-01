@@ -2,6 +2,13 @@
  "values": [
   "elemental:fire_boots",
   "elemental:ice_boots",
-  "elemental:lightning_boots"
+  "elemental:lightning_boots",
+  "elemental:water_boots",
+  "elemental:earth_boots",
+  "elemental:tech_boots",
+  "elemental:warrior_boots",
+  "elemental:ranger_boots",
+  "elemental:mage_boots",
+  "elemental:rogue_boots"
  ]
 }

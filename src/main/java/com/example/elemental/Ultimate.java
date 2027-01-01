@@ -51,7 +51,13 @@ public class Ultimate {
         if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 10 == 0) sync(player);
     }
 
-    private static void damage(ServerPlayer player, Vec3 center, double radius, float amount) {
+    static void damaging(Runnable action) {
+        casting = true;
+        action.run();
+        casting = false;
+    }
+
+    static void damage(ServerPlayer player, Vec3 center, double radius, float amount) {
         casting = true;
         Combat.enemies(player, center, radius).forEach(e -> Combat.magic(player, e, amount));
         casting = false;
@@ -63,12 +69,24 @@ public class Ultimate {
                 || data(player).getFloat(KEY) < NEEDED) return;
         data(player).putFloat(KEY, 0);
         sync(player);
-        SkillAnimationPayload.send(player, "ult_" + playerClass.id());
+        SkillAnimationPayload.send(player, "ult_" + switch (playerClass) {
+            case WARRIOR, TERRA -> "warrior";
+            case RANGER, TECHNO -> "ranger";
+            case ROGUE -> "rogue";
+            case MAGE, PYRO, HYDRO, CRYO, ELECTRO -> "mage";
+        });
+        Fx.ultimate(player, playerClass);
         switch (playerClass) {
             case WARRIOR -> earthshatter(player);
             case RANGER -> arrowRain(player);
             case MAGE -> meteor(player);
             case ROGUE -> bladeDance(player);
+            case PYRO -> ElementSkills.inferno(player);
+            case HYDRO -> ElementSkills.tsunami(player);
+            case CRYO -> ElementSkills.absoluteZero(player);
+            case ELECTRO -> ElementSkills.thunderstorm(player);
+            case TERRA -> ElementSkills.natureWrath(player);
+            case TECHNO -> ElementSkills.orbitalStrike(player);
         }
     }
 

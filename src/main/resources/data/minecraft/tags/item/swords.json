@@ -4,6 +4,9 @@
   "elemental:ice_sword",
   "elemental:lightning_sword",
   "elemental:claymore",
-  "elemental:shadow_dagger"
+  "elemental:shadow_dagger",
+  "elemental:water_sword",
+  "elemental:earth_sword",
+  "elemental:tech_sword"
  ]
 }

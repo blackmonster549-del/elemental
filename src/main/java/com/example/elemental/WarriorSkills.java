@@ -134,7 +134,12 @@ public class WarriorSkills {
             player.setDeltaMovement(motion.at(motion.age + 1).subtract(motion.at(motion.age)));
             player.hurtMarked = true;
             player.serverLevel().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.2,
-                    player.getZ(), 3, 0.2, 0.1, 0.2, 0.01);
+                    player.getZ(), 6, 0.3, 0.1, 0.3, 0.02);
+            PlayerClass playerClass = PlayerClass.of(player);
+            if (playerClass != null) {
+                Combat.particles(player, Fx.dust(playerClass), player.position().add(0, 1, 0), 10, 0.35);
+                Combat.particles(player, Fx.main(playerClass), player.position().add(0, 0.5, 0), 5, 0.3);
+            }
         } else if (motion.age == motion.ticks) {
             player.setDeltaMovement(Vec3.ZERO);
             player.hurtMarked = true;
@@ -150,6 +155,9 @@ public class WarriorSkills {
         target.hurt(player.damageSources().playerAttack(player), LEAP_DAMAGE);
         target.knockback(0.8, player.getX() - target.getX(), player.getZ() - target.getZ());
         target.hurtMarked = true;
+        Combat.ring(player, ParticleTypes.CLOUD, target.position(), 2);
+        Fx.hit(player, target);
+        sound(player, SoundEvents.ANVIL_LAND, 0.9F);
         player.serverLevel().sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY() + 0.5,
                 target.getZ(), 1, 0, 0, 0, 0);
         sound(player, SoundEvents.PLAYER_ATTACK_CRIT, 0.8F);

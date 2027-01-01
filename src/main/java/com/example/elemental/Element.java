@@ -8,7 +8,16 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
 public enum Element {
-    FIRE, ICE, LIGHTNING;
+    FIRE, ICE, LIGHTNING, WATER, EARTH, TECH, WARRIOR, RANGER, MAGE, ROGUE;
+
+    public String id() {
+        return name().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** true для стихий: у них есть свой меч и посох */
+    public boolean elemental() {
+        return ordinal() < WARRIOR.ordinal();
+    }
 
     /** Эффект при ударе мечом */
     public void onHit(LivingEntity target) {
@@ -18,6 +27,13 @@ public enum Element {
             case LIGHTNING -> {
                 if (target.getRandom().nextFloat() < 0.25F) strike(target.level(), target);
             }
+            case WATER -> {
+                target.clearFire();
+                target.knockback(0.6, -target.getLookAngle().x, -target.getLookAngle().z);
+            }
+            case EARTH -> target.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1));
+            case TECH -> target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+            default -> {}
         }
     }
 

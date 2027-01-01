@@ -2,6 +2,13 @@
  "values": [
   "elemental:fire_chestplate",
   "elemental:ice_chestplate",
-  "elemental:lightning_chestplate"
+  "elemental:lightning_chestplate",
+  "elemental:water_chestplate",
+  "elemental:earth_chestplate",
+  "elemental:tech_chestplate",
+  "elemental:warrior_chestplate",
+  "elemental:ranger_chestplate",
+  "elemental:mage_chestplate",
+  "elemental:rogue_chestplate"
  ]
 }
