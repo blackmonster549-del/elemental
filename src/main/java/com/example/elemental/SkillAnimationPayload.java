@@ -26,6 +26,12 @@ public record SkillAnimationPayload(int entityId, String animation) implements C
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToClient(ChargePayload.TYPE, ChargePayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> { ChargePayload.clientCharge = payload.charge(); }));
+        event.registrar("1").playToServer(UltimatePayload.TYPE, UltimatePayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof ServerPlayer player) Ultimate.use(player);
+                }));
         event.registrar("1").playToClient(TYPE, CODEC,
                 (payload, context) -> context.enqueueWork(() -> ClientAnimations.play(payload)));
     }

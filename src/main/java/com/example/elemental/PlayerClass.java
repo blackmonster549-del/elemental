@@ -20,6 +20,11 @@ public enum PlayerClass {
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
     }
 
+    public static PlayerClass of(Player player) {
+        for (PlayerClass playerClass : values()) if (playerClass.isOf(player)) return playerClass;
+        return null;
+    }
+
     public boolean isOf(Player player) {
         return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getString(KEY).equals(id());
     }

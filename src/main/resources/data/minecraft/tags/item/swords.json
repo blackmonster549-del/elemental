@@ -2,6 +2,8 @@
  "values": [
   "elemental:fire_sword",
   "elemental:ice_sword",
-  "elemental:lightning_sword"
+  "elemental:lightning_sword",
+  "elemental:claymore",
+  "elemental:shadow_dagger"
  ]
 }

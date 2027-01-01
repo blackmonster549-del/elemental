@@ -31,5 +31,21 @@
  "message.elemental.class.rogue": "Your class: Rogue",
  "block.elemental.magic_obsidian": "Magic Obsidian",
  "message.elemental.wrong_class": "Your class cannot use this skill",
- "message.elemental.no_target": "Aim at an enemy (up to 12 blocks)"
+ "message.elemental.no_target": "Aim at an enemy (up to 12 blocks)",
+ "item.elemental.claymore": "Claymore",
+ "item.elemental.battle_axe": "Battle Axe",
+ "item.elemental.hunter_bow": "Hunter Bow",
+ "item.elemental.arcane_staff": "Arcane Staff",
+ "item.elemental.shadow_dagger": "Shadow Dagger",
+ "item.elemental.volley_orb": "Volley Orb",
+ "item.elemental.tumble_orb": "Tumble Orb",
+ "item.elemental.trap_orb": "Root Orb",
+ "item.elemental.burst_orb": "Burst Orb",
+ "item.elemental.blink_orb": "Blink Orb",
+ "item.elemental.barrier_orb": "Barrier Orb",
+ "item.elemental.strike_orb": "Shadow Strike Orb",
+ "item.elemental.shadow_orb": "Shadow Dash Orb",
+ "item.elemental.smoke_orb": "Smoke Orb",
+ "key.elemental.ultimate": "Ultimate",
+ "key.categories.elemental": "Elemental"
 }

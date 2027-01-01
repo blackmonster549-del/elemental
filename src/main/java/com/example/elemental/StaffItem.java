@@ -36,7 +36,7 @@ public class StaffItem extends Item {
                             player.getBoundingBox().inflate(8))) {
                         Vec3 to = e.position().subtract(player.position()).normalize();
                         if (e != player && to.dot(look) > 0.7 && player.hasLineOfSight(e)) {
-                            e.hurt(level.damageSources().freeze(), 5.0F);
+                            e.hurt(level.damageSources().indirectMagic(player, player), 5.0F);
                             e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 3));
                         }
                     }
@@ -48,7 +48,12 @@ public class StaffItem extends Item {
                             player.getBoundingBox().inflate(32))) {
                         boolean aimed = e.getBoundingBox().inflate(0.5).clip(eye, point).isPresent()
                                 || e.distanceToSqr(point) < 9;
-                        if (e != player && aimed) Element.strike(level, e);
+                        if (e != player && aimed) {
+                            Element.strike(level, e);
+                            if (player instanceof net.minecraft.server.level.ServerPlayer caster) {
+                                Ultimate.addCharge(caster, 6);
+                            }
+                        }
                     }
                 }
             }

@@ -55,6 +55,11 @@ public class WarriorSkills {
         }
     }
 
+    /** Движение по дуге для любых скиллов */
+    static void move(ServerPlayer player, Vec3 path, int ticks, double height, LivingEntity target) {
+        MOTIONS.put(player.getUUID(), new Motion(path, ticks, height, target));
+    }
+
     public static boolean leap(ServerPlayer player) {
         Vec3 eye = player.getEyePosition();
         Vec3 end = player.pick(LEAP_RANGE, 1.0F, false).getLocation();

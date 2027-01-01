@@ -22,17 +22,13 @@ public class ClassBookItem extends Item {
         if (!level.isClientSide) {
             playerClass.assign(player);
             player.displayClientMessage(Component.translatable("message.elemental.class." + playerClass.id()), true);
-            if (playerClass == PlayerClass.WARRIOR) {
-                give(player, ModItems.LEAP_ORB.get());
-                give(player, ModItems.DASH_ORB.get());
-                give(player, ModItems.WALL_ORB.get());
-            }
+            ModItems.kit(playerClass).forEach(item -> give(player, item));
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
     private static void give(Player player, Item item) {
-        ItemStack skill = new ItemStack(item);
-        if (!player.getInventory().contains(skill)) player.getInventory().add(skill);
+        ItemStack skill = new ItemStack(item, item == net.minecraft.world.item.Items.ARROW ? 64 : 1);
+        if (!player.getInventory().contains(skill) && !player.getInventory().add(skill)) player.drop(skill, false);
     }
 }

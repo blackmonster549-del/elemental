@@ -28,6 +28,10 @@ public class Elemental {
         TABS.register(bus);
         NeoForge.EVENT_BUS.addListener(SetBonus::onTick);
         NeoForge.EVENT_BUS.addListener(SetBonus::onDamage);
+        NeoForge.EVENT_BUS.addListener(Ultimate::onDamage);
+        NeoForge.EVENT_BUS.addListener(Ultimate::onTick);
+        NeoForge.EVENT_BUS.addListener(Tasks::onTick);
+        NeoForge.EVENT_BUS.addListener(Tasks::onStop);
         NeoForge.EVENT_BUS.addListener(WarriorSkills::onTick);
         NeoForge.EVENT_BUS.addListener(WarriorSkills::onFall);
         NeoForge.EVENT_BUS.addListener(WarriorSkills::onLogout);

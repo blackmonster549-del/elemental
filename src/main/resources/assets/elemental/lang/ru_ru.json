@@ -31,5 +31,21 @@
  "message.elemental.class.rogue": "Ваш класс: Разбойник",
  "block.elemental.magic_obsidian": "Магический обсидиан",
  "message.elemental.wrong_class": "Этот скилл не для вашего класса",
- "message.elemental.no_target": "Наведитесь на противника (до 12 блоков)"
+ "message.elemental.no_target": "Наведитесь на противника (до 12 блоков)",
+ "item.elemental.claymore": "Двуручный меч",
+ "item.elemental.battle_axe": "Боевой топор",
+ "item.elemental.hunter_bow": "Охотничий лук",
+ "item.elemental.arcane_staff": "Тайный посох",
+ "item.elemental.shadow_dagger": "Теневой кинжал",
+ "item.elemental.volley_orb": "Сфера залпа",
+ "item.elemental.tumble_orb": "Сфера отскока",
+ "item.elemental.trap_orb": "Сфера корней",
+ "item.elemental.burst_orb": "Сфера взрыва",
+ "item.elemental.blink_orb": "Сфера телепорта",
+ "item.elemental.barrier_orb": "Сфера барьера",
+ "item.elemental.strike_orb": "Сфера удара из тени",
+ "item.elemental.shadow_orb": "Сфера теневого рывка",
+ "item.elemental.smoke_orb": "Сфера дымовой завесы",
+ "key.elemental.ultimate": "Супер атака",
+ "key.categories.elemental": "Стихии"
 }
