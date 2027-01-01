@@ -17,5 +17,19 @@
  "item.elemental.lightning_helmet": "Lightning Helmet",
  "item.elemental.lightning_chestplate": "Lightning Chestplate",
  "item.elemental.lightning_leggings": "Lightning Leggings",
- "item.elemental.lightning_boots": "Lightning Boots"
+ "item.elemental.lightning_boots": "Lightning Boots",
+ "item.elemental.leap_orb": "Leap Orb",
+ "item.elemental.dash_orb": "Dash Orb",
+ "item.elemental.wall_orb": "Wall Orb",
+ "item.elemental.warrior_book": "Warrior Book",
+ "message.elemental.class.warrior": "Your class: Warrior",
+ "item.elemental.ranger_book": "Ranger Book",
+ "message.elemental.class.ranger": "Your class: Ranger",
+ "item.elemental.mage_book": "Mage Book",
+ "message.elemental.class.mage": "Your class: Mage",
+ "item.elemental.rogue_book": "Rogue Book",
+ "message.elemental.class.rogue": "Your class: Rogue",
+ "block.elemental.magic_obsidian": "Magic Obsidian",
+ "message.elemental.wrong_class": "Your class cannot use this skill",
+ "message.elemental.no_target": "Aim at an enemy (up to 12 blocks)"
 }

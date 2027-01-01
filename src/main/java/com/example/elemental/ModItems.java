@@ -13,6 +13,11 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.common.SimpleTier;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -21,10 +26,25 @@ public class ModItems {
     public static final DeferredRegister<ArmorMaterial> MATERIALS =
             DeferredRegister.create(Registries.ARMOR_MATERIAL, Elemental.ID);
 
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Elemental.ID);
+    public static final DeferredBlock<MagicObsidianBlock> MAGIC_OBSIDIAN = BLOCKS.register("magic_obsidian",
+            () -> new MagicObsidianBlock(BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.STONE).pushReaction(PushReaction.BLOCK).noLootTable()));
+
+    public static final DeferredItem<SkillItem> LEAP_ORB = ITEMS.register("leap_orb",
+            () -> new SkillItem(PlayerClass.WARRIOR, 160, WarriorSkills::leap));
+    public static final DeferredItem<SkillItem> DASH_ORB = ITEMS.register("dash_orb",
+            () -> new SkillItem(PlayerClass.WARRIOR, 100, WarriorSkills::dash));
+    public static final DeferredItem<SkillItem> WALL_ORB = ITEMS.register("wall_orb",
+            () -> new SkillItem(PlayerClass.WARRIOR, 300, WarriorSkills::wall));
+
     private static final Tier TIER = new SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL,
             1800, 8.0F, 4.0F, 15, () -> Ingredient.of(Items.DIAMOND));
 
     static {
+        for (PlayerClass playerClass : PlayerClass.values()) {
+            ITEMS.register(playerClass.id() + "_book", () -> new ClassBookItem(playerClass));
+        }
         for (Element element : Element.values()) {
             String name = element.name().toLowerCase(Locale.ROOT);
             Holder<ArmorMaterial> material = MATERIALS.register(name, () -> new ArmorMaterial(

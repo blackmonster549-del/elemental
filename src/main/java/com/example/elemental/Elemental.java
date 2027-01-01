@@ -17,6 +17,7 @@ public class Elemental {
 
     public Elemental(IEventBus bus) {
         ModItems.MATERIALS.register(bus);
+        ModItems.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.elemental"))
@@ -26,5 +27,8 @@ public class Elemental {
         TABS.register(bus);
         NeoForge.EVENT_BUS.addListener(SetBonus::onTick);
         NeoForge.EVENT_BUS.addListener(SetBonus::onDamage);
+        NeoForge.EVENT_BUS.addListener(WarriorSkills::onTick);
+        NeoForge.EVENT_BUS.addListener(WarriorSkills::onFall);
+        NeoForge.EVENT_BUS.addListener(WarriorSkills::onLogout);
     }
 }

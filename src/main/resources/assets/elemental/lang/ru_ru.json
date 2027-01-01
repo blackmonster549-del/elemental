@@ -17,5 +17,19 @@
  "item.elemental.lightning_helmet": "Грозовой шлем",
  "item.elemental.lightning_chestplate": "Грозовой нагрудник",
  "item.elemental.lightning_leggings": "Грозовые поножи",
- "item.elemental.lightning_boots": "Грозовые ботинки"
+ "item.elemental.lightning_boots": "Грозовые ботинки",
+ "item.elemental.leap_orb": "Сфера прыжка",
+ "item.elemental.dash_orb": "Сфера рывка",
+ "item.elemental.wall_orb": "Сфера стены",
+ "item.elemental.warrior_book": "Книга воина",
+ "message.elemental.class.warrior": "Ваш класс: Воин",
+ "item.elemental.ranger_book": "Книга стрелка",
+ "message.elemental.class.ranger": "Ваш класс: Стрелок",
+ "item.elemental.mage_book": "Книга мага",
+ "message.elemental.class.mage": "Ваш класс: Маг",
+ "item.elemental.rogue_book": "Книга разбойника",
+ "message.elemental.class.rogue": "Ваш класс: Разбойник",
+ "block.elemental.magic_obsidian": "Магический обсидиан",
+ "message.elemental.wrong_class": "Этот скилл не для вашего класса",
+ "message.elemental.no_target": "Наведитесь на противника (до 12 блоков)"
 }
