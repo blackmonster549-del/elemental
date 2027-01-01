@@ -18,6 +18,7 @@ public class Elemental {
     public Elemental(IEventBus bus) {
         ModItems.MATERIALS.register(bus);
         ModItems.BLOCKS.register(bus);
+        bus.addListener(SkillAnimationPayload::register);
         ModItems.ITEMS.register(bus);
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.elemental"))

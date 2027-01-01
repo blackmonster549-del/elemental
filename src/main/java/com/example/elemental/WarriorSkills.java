@@ -72,6 +72,7 @@ public class WarriorSkills {
         if (flat.length() > 1.2) path = path.subtract(flat.normalize().scale(1.2));
         MOTIONS.put(player.getUUID(), new Motion(path, LEAP_TICKS, LEAP_HEIGHT, target));
         sound(player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F);
+        SkillAnimationPayload.send(player, "leap");
         return true;
     }
 
@@ -82,6 +83,7 @@ public class WarriorSkills {
         int ticks = (int) Math.ceil(path.length() / DASH_SPEED);
         MOTIONS.put(player.getUUID(), new Motion(path, ticks, 0.3, null));
         sound(player, SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.3F);
+        SkillAnimationPayload.send(player, "dash");
         return true;
     }
 
@@ -107,7 +109,10 @@ public class WarriorSkills {
                 }
             }
         }
-        if (placed > 0) sound(player, SoundEvents.ANVIL_LAND, 0.6F);
+        if (placed > 0) {
+            sound(player, SoundEvents.ANVIL_LAND, 0.6F);
+            SkillAnimationPayload.send(player, "wall");
+        }
         return placed > 0;
     }
 
