@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "X",
+  "D",
+  "S"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:copper_ingot"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "elemental:lightning_sword",
+  "count": 1
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "DXD",
+  "D D",
+  "D D"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:packed_ice"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "id": "elemental:ice_leggings",
+  "count": 1
+ }
+}
