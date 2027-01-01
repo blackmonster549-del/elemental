@@ -65,6 +65,12 @@ public class Ultimate {
         sync(player);
         SkillAnimationPayload.send(player, "ult_" + playerClass.id());
         switch (playerClass) {
+            case PYROMANCER -> meteor(player);
+            case HYDRO -> tidalWave(player);
+            case CRYO -> blizzard(player);
+            case ELECTRO -> lightningStorm(player);
+            case TERRA -> earthshatter(player);
+            case TECHNO -> overdrive(player);
             case WARRIOR -> earthshatter(player);
             case RANGER -> arrowRain(player);
             case MAGE -> meteor(player);
@@ -139,4 +145,63 @@ public class Ultimate {
             });
         }
     }
+    private static void tidalWave(ServerPlayer player) {
+        Vec3 center = player.position().add(player.getLookAngle().scale(4));
+        Combat.sound(player, SoundEvents.GLASS_BREAK, 1.8F);
+        for (int i = 0; i < 5; i++) {
+            final int wave = i;
+            Tasks.later(i * 5, () -> {
+                double radius = 2.5 + wave * 1.4;
+                Combat.ring(player, ParticleTypes.SPLASH, center, radius);
+                for (LivingEntity e : Combat.enemies(player, center, radius)) {
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2));
+                    Combat.magic(player, e, 5);
+                }
+            });
+        }
+    }
+
+    private static void blizzard(ServerPlayer player) {
+        Vec3 center = player.position();
+        Combat.sound(player, SoundEvents.GLASS_BREAK, 1.4F);
+        for (int i = 0; i < 8; i++) {
+            Tasks.later(i * 5, () -> {
+                Combat.particles(player, ParticleTypes.SNOWFLAKE, center.add(0, 1, 0), 90, 5.0);
+                for (LivingEntity e : Combat.enemies(player, center, 8)) {
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 4));
+                    e.setTicksFrozen(Math.max(e.getTicksFrozen(), 100));
+                    Combat.magic(player, e, 4);
+                }
+            });
+        }
+    }
+
+    private static void lightningStorm(ServerPlayer player) {
+        Vec3 center = player.pick(24, 1.0F, false).getLocation();
+        Combat.ring(player, ParticleTypes.ELECTRIC_SPARK, center, 6);
+        Combat.sound(player, SoundEvents.LIGHTNING_BOLT_THUNDER, 1.8F);
+        for (int i = 0; i < 6; i++) {
+            Tasks.later(i * 6, () -> {
+                for (LivingEntity e : Combat.enemies(player, center, 6)) {
+                    Element.strike(player.level(), e);
+                }
+                Combat.particles(player, ParticleTypes.ELECTRIC_SPARK, center, 70, 4.0);
+            });
+        }
+    }
+
+    private static void overdrive(ServerPlayer player) {
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 240, 2));
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1));
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 240, 1));
+        Combat.sound(player, SoundEvents.BEACON_ACTIVATE, 1.5F);
+        for (int i = 0; i < 10; i++) {
+            final int wave = i;
+            Tasks.later(i * 4, () -> {
+                Combat.ring(player, ParticleTypes.END_ROD, player.position().add(0, 1, 0), 3 + wave * 0.2);
+                Combat.enemies(player, player.position(), 4).forEach(e -> Combat.magic(player, e, 3));
+            });
+        }
+    }
+
 }
