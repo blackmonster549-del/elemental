@@ -114,5 +114,16 @@
  "item.elemental.dome_orb": "Energy Dome Orb",
  "itemGroup.elemental.weapons": "Elemental: Weapons",
  "itemGroup.elemental.armor": "Elemental: Armor",
- "itemGroup.elemental.skills": "Elemental: Books and Skills"
+ "itemGroup.elemental.skills": "Elemental: Books and Skills",
+ "item.elemental.blast_sword": "Rocket Sword",
+ "item.elemental.blast_staff": "Rocket Staff",
+ "item.elemental.blast_helmet": "Bomber Helmet",
+ "item.elemental.blast_chestplate": "Bomber Chestplate",
+ "item.elemental.blast_leggings": "Bomber Leggings",
+ "item.elemental.blast_boots": "Bomber Boots",
+ "item.elemental.bomber_book": "Bomber Book",
+ "item.elemental.drill_orb": "Drill Orb",
+ "item.elemental.blast_orb": "Blast Jump Orb",
+ "item.elemental.mine_orb": "Mine Orb",
+ "message.elemental.class.bomber": "Your class: Bomber"
 }

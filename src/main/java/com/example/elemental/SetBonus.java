@@ -26,6 +26,7 @@ public class SetBonus {
         if (wears(p, Element.WATER)) p.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 60, 0, true, false));
         if (wears(p, Element.EARTH)) p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, false));
         if (wears(p, Element.TECH)) p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 60, 1, true, false));
+        if (wears(p, Element.BLAST)) p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false));
         if (wears(p, Element.WARRIOR)) p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, true, false));
         if (wears(p, Element.RANGER)) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0, true, false));
         if (wears(p, Element.MAGE)) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, false));

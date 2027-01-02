@@ -8,7 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
 public enum Element {
-    FIRE, ICE, LIGHTNING, WATER, EARTH, TECH, WARRIOR, RANGER, MAGE, ROGUE;
+    FIRE, ICE, LIGHTNING, WATER, EARTH, TECH, BLAST, WARRIOR, RANGER, MAGE, ROGUE;
 
     public String id() {
         return name().toLowerCase(java.util.Locale.ROOT);
@@ -33,6 +33,14 @@ public enum Element {
             }
             case EARTH -> target.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1));
             case TECH -> target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+            case BLAST -> {
+                if (target.getRandom().nextFloat() < 0.2F && target.level() instanceof net.minecraft.server.level.ServerLevel level) {
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION,
+                            target.getX(), target.getY() + 1, target.getZ(), 3, 0.3, 0.3, 0.3, 0);
+                    target.setDeltaMovement(target.getDeltaMovement().add(0, 0.5, 0));
+                    target.hurtMarked = true;
+                }
+            }
             default -> {}
         }
     }

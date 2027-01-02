@@ -114,5 +114,16 @@
  "item.elemental.dome_orb": "Сфера энергокупола",
  "itemGroup.elemental.weapons": "Стихии: оружие",
  "itemGroup.elemental.armor": "Стихии: броня",
- "itemGroup.elemental.skills": "Стихии: книги и скиллы"
+ "itemGroup.elemental.skills": "Стихии: книги и скиллы",
+ "item.elemental.blast_sword": "Меч-ракета",
+ "item.elemental.blast_staff": "Ракетный посох",
+ "item.elemental.blast_helmet": "Шлем подрывника",
+ "item.elemental.blast_chestplate": "Нагрудник подрывника",
+ "item.elemental.blast_leggings": "Поножи подрывника",
+ "item.elemental.blast_boots": "Ботинки подрывника",
+ "item.elemental.bomber_book": "Книга: Подрывник",
+ "item.elemental.drill_orb": "Сфера бура",
+ "item.elemental.blast_orb": "Сфера взрывного прыжка",
+ "item.elemental.mine_orb": "Сфера мин",
+ "message.elemental.class.bomber": "Ваш класс: Подрывник"
 }

@@ -245,6 +245,13 @@ public class ElementSkills {
                     });
                 }
             }
+            case BLAST -> {
+                if (heavy) {
+                    repeat(player, 5, 4, i -> rocket(player));
+                } else {
+                    rocket(player);
+                }
+            }
             default -> {}
         }
     }

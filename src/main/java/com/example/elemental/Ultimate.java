@@ -71,7 +71,7 @@ public class Ultimate {
         sync(player);
         SkillAnimationPayload.send(player, "ult_" + switch (playerClass) {
             case WARRIOR, TERRA -> "warrior";
-            case RANGER, TECHNO -> "ranger";
+            case RANGER, TECHNO, BOMBER -> "ranger";
             case ROGUE -> "rogue";
             case MAGE, PYRO, HYDRO, CRYO, ELECTRO -> "mage";
         });
@@ -87,6 +87,7 @@ public class Ultimate {
             case ELECTRO -> ElementSkills.thunderstorm(player);
             case TERRA -> ElementSkills.natureWrath(player);
             case TECHNO -> ElementSkills.orbitalStrike(player);
+            case BOMBER -> BomberSkills.bigBang(player);
         }
     }
 

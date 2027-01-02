@@ -66,6 +66,11 @@ public class ArmorModels {
                                     PartPose.offsetAndRotation(side * 5.5F, -6.0F + i * 2, -1, 0.55F - i * 0.25F, 0, 0));
                         }
                     }
+                    case BLAST -> {
+                        box(head, "goggle" + n, -1.5F, -1.5F, -1, 3, 3, 1, PartPose.offset(side * 2.0F, -6, -5));
+                        box(head, "fuse" + n, -0.5F, -4, -0.5F, 1, 4, 1,
+                                PartPose.offsetAndRotation(side * 2.0F, -8.5F, 1, -0.4F, 0, side * 0.5F));
+                    }
                     default -> {}
                 }
             }
@@ -88,6 +93,10 @@ public class ArmorModels {
             box(leftArm, "pauldron", -1.5F, -4, -3, 6, 4, 6, PartPose.ZERO);
             box(body, "core", -2, 2, -4, 4, 4, 1, PartPose.ZERO);
             if (element == Element.TECH) box(body, "pack", -3, 1, 2.5F, 6, 8, 3, PartPose.ZERO);
+            if (element == Element.BLAST) {
+                box(body, "rocket_r", -4, 0, 2.5F, 3, 10, 3, PartPose.ZERO);
+                box(body, "rocket_l", 1, 0, 2.5F, 3, 10, 3, PartPose.ZERO);
+            }
             if (element == Element.FIRE || element == Element.ICE || element == Element.EARTH
                     || element == Element.WATER) {
                 float h = element == Element.FIRE ? 3 : 5;

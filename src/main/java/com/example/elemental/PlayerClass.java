@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 public enum PlayerClass {
     WARRIOR(Element.WARRIOR), RANGER(Element.RANGER), MAGE(Element.MAGE), ROGUE(Element.ROGUE),
     PYRO(Element.FIRE), HYDRO(Element.WATER), CRYO(Element.ICE), ELECTRO(Element.LIGHTNING),
-    TERRA(Element.EARTH), TECHNO(Element.TECH);
+    TERRA(Element.EARTH), TECHNO(Element.TECH), BOMBER(Element.BLAST);
 
     public final Element element;
 

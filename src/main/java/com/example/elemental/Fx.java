@@ -24,6 +24,7 @@ public class Fx {
             case ELECTRO -> ParticleTypes.ELECTRIC_SPARK;
             case TERRA -> ParticleTypes.COMPOSTER;
             case TECHNO -> ParticleTypes.SOUL_FIRE_FLAME;
+            case BOMBER -> ParticleTypes.LAVA;
         };
     }
 
@@ -39,6 +40,7 @@ public class Fx {
             case ELECTRO -> 0xFFE830;
             case TERRA -> 0x80602A;
             case TECHNO -> 0x20F0D0;
+            case BOMBER -> 0xE02818;
         };
         return new DustParticleOptions(new Vector3f((color >> 16 & 255) / 255F, (color >> 8 & 255) / 255F,
                 (color & 255) / 255F), 1.4F);
@@ -56,6 +58,7 @@ public class Fx {
             case ELECTRO -> SoundEvents.LIGHTNING_BOLT_IMPACT;
             case TERRA -> SoundEvents.STONE_BREAK;
             case TECHNO -> SoundEvents.FIREWORK_ROCKET_LAUNCH;
+            case BOMBER -> SoundEvents.FIREWORK_ROCKET_BLAST;
         };
     }
 

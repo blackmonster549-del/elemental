@@ -40,6 +40,8 @@ public class WarriorSkills {
         final double height;
         final LivingEntity target;
         int age;
+        java.util.function.IntFunction<Vec3> curve;
+        Runnable onEnd;
 
         Motion(Vec3 path, int ticks, double height, LivingEntity target) {
             this.path = path;
@@ -50,6 +52,7 @@ public class WarriorSkills {
 
         /** Смещение от начала пути на тике t: прямая плюс парабола */
         Vec3 at(int t) {
+            if (curve != null) return curve.apply(t);
             double k = (double) t / ticks;
             return path.scale(k).add(0, 4 * height * k * (1 - k), 0);
         }
@@ -58,6 +61,14 @@ public class WarriorSkills {
     /** Движение по дуге для любых скиллов */
     static void move(ServerPlayer player, Vec3 path, int ticks, double height, LivingEntity target) {
         MOTIONS.put(player.getUUID(), new Motion(path, ticks, height, target));
+    }
+
+    /** Полёт по произвольной траектории (смещение от старта на каждом тике) */
+    static void fly(ServerPlayer player, java.util.function.IntFunction<Vec3> curve, int ticks, Runnable onEnd) {
+        Motion motion = new Motion(Vec3.ZERO, ticks, 0, null);
+        motion.curve = curve;
+        motion.onEnd = onEnd;
+        MOTIONS.put(player.getUUID(), motion);
     }
 
     public static boolean leap(ServerPlayer player) {
@@ -144,6 +155,7 @@ public class WarriorSkills {
             player.setDeltaMovement(Vec3.ZERO);
             player.hurtMarked = true;
             if (motion.target != null) land(player, motion.target);
+            if (motion.onEnd != null) motion.onEnd.run();
         } else if (motion.age > motion.ticks + 15) {
             MOTIONS.remove(player.getUUID());
         }

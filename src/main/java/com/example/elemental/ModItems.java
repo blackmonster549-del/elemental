@@ -110,6 +110,9 @@ public class ModItems {
     }
 
     static {
+        skill(PlayerClass.BOMBER, "drill_orb", 240, BomberSkills::drill);
+        skill(PlayerClass.BOMBER, "blast_orb", 120, BomberSkills::blastJump);
+        skill(PlayerClass.BOMBER, "mine_orb", 360, BomberSkills::mines);
         skill(PlayerClass.PYRO, "fireball_orb", 140, ElementSkills::fireball);
         skill(PlayerClass.PYRO, "fire_dash_orb", 100, ElementSkills::fireDash);
         skill(PlayerClass.PYRO, "fire_ring_orb", 360, ElementSkills::fireRing);

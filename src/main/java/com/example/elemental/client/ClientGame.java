@@ -30,6 +30,29 @@ public class ClientGame {
 
     private static final Map<UUID, Swing> SWINGS = new HashMap<>();
 
+    private static final Map<AbstractClientPlayer, String> MOVES = new java.util.WeakHashMap<>();
+
+    /** Какая анимация движения сейчас нужна игроку */
+    private static String movement(AbstractClientPlayer player, Item held) {
+        if (player.isPassenger() || player.isInWater() || player.isFallFlying() || player.isSleeping()
+                || player.isCrouching() || player.isVisuallyCrawling() || player.isUsingItem()
+                || player.getAbilities().flying || player.onClimbable()) {
+            return "none";
+        }
+        double dx = player.getX() - player.xo;
+        double dz = player.getZ() - player.zo;
+        double dy = player.getY() - player.yo;
+        double speed = Math.sqrt(dx * dx + dz * dz);
+        if (!player.onGround()) {
+            if (dy > 0.08) return "jump";
+            if (dy < -0.35) return "fall";
+            return MOVES.getOrDefault(player, "none");
+        }
+        if (speed > 0.23) return "run";
+        if (speed > 0.03) return "walk";
+        return held instanceof SwordItem || held instanceof AxeItem ? "idle" : "none";
+    }
+
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
@@ -41,6 +64,8 @@ public class ClientGame {
             PacketDistributor.sendToServer(new UltimatePayload());
         }
         for (AbstractClientPlayer player : mc.level.players()) {
+            String move = movement(player, player.getMainHandItem().getItem());
+            if (!move.equals(MOVES.put(player, move))) ClientAnimations.movement(player, move);
             Swing swing = SWINGS.computeIfAbsent(player.getUUID(), k -> new Swing());
             boolean started = player.swinging && (!swing.swinging || player.swingTime < swing.time);
             swing.swinging = player.swinging;

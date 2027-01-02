@@ -19,6 +19,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 @EventBusSubscriber(modid = Elemental.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientAnimations {
     private static final ResourceLocation ATTACKS = id("attacks");
+    private static final ResourceLocation MOVEMENT = id("movement");
     private static final ResourceLocation SKILLS = id("skills");
 
     private static ResourceLocation id(String path) {
@@ -28,6 +29,10 @@ public class ClientAnimations {
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            // ходьба и прыжки: только от третьего лица, чтобы не мешать камере
+            PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(MOVEMENT, 900,
+                    player -> new PlayerAnimationController(player,
+                            (c, state, animSetter) -> PlayState.STOP));
             register(ATTACKS, 1500);
             register(SKILLS, 1600);
         });
@@ -54,6 +59,10 @@ public class ClientAnimations {
 
     public static void attack(AbstractClientPlayer player, String animation) {
         trigger(player, ATTACKS, animation);
+    }
+
+    public static void movement(AbstractClientPlayer player, String animation) {
+        trigger(player, MOVEMENT, animation);
     }
 
     public static void play(SkillAnimationPayload payload) {
