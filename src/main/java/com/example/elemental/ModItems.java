@@ -74,12 +74,21 @@ public class ModItems {
             ITEMS.register("arcane_staff", ArcaneStaffItem::new);
     public static final DeferredItem<DaggerItem> DAGGER = ITEMS.register("shadow_dagger", () -> new DaggerItem(TIER));
 
+    private static final Map<PlayerClass, List<DeferredItem<RangedWeaponItem>>> RANGED =
+            new EnumMap<>(PlayerClass.class);
+
     private static final Map<PlayerClass, List<DeferredItem<SkillItem>>> ELEMENT_SKILLS =
             new EnumMap<>(PlayerClass.class);
 
     private static void skill(PlayerClass playerClass, String name, int cooldown, SkillItem.Skill skill) {
         ELEMENT_SKILLS.computeIfAbsent(playerClass, k -> new ArrayList<>())
                 .add(ITEMS.register(name, () -> new SkillItem(playerClass, cooldown, skill)));
+    }
+
+    private static void ranged(PlayerClass playerClass, String name, int cooldown, int charge, boolean bow,
+            RangedWeaponItem.Shot shot) {
+        RANGED.computeIfAbsent(playerClass, k -> new ArrayList<>())
+                .add(ITEMS.register(name, () -> new RangedWeaponItem(cooldown, charge, bow, shot)));
     }
 
     private static Item item(String name) {
@@ -100,6 +109,7 @@ public class ModItems {
             default -> {
                 kit.add(item(set + "_sword"));
                 kit.add(item(set + "_staff"));
+                RANGED.get(playerClass).forEach(weapon -> kit.add(weapon.get()));
                 ELEMENT_SKILLS.get(playerClass).forEach(orb -> kit.add(orb.get()));
             }
         }
@@ -110,6 +120,20 @@ public class ModItems {
     }
 
     static {
+        ranged(PlayerClass.PYRO, "flame_pistol", 12, 0, false, RangedWeapons::flamePistol);
+        ranged(PlayerClass.PYRO, "ember_bow", 15, 20, true, RangedWeapons::emberBow);
+        ranged(PlayerClass.HYDRO, "water_blaster", 5, 0, false, RangedWeapons::waterBlaster);
+        ranged(PlayerClass.HYDRO, "tide_crossbow", 25, 0, false, RangedWeapons::tideCrossbow);
+        ranged(PlayerClass.CRYO, "frost_bow", 10, 20, true, RangedWeapons::frostBow);
+        ranged(PlayerClass.CRYO, "shard_crossbow", 25, 0, false, RangedWeapons::shardCrossbow);
+        ranged(PlayerClass.ELECTRO, "tesla_gun", 16, 0, false, RangedWeapons::teslaGun);
+        ranged(PlayerClass.ELECTRO, "storm_bow", 15, 20, true, RangedWeapons::stormBow);
+        ranged(PlayerClass.TERRA, "thorn_bow", 10, 20, true, RangedWeapons::thornBow);
+        ranged(PlayerClass.TERRA, "stone_sling", 22, 0, false, RangedWeapons::stoneSling);
+        ranged(PlayerClass.TECHNO, "blaster", 6, 0, false, RangedWeapons::blaster);
+        ranged(PlayerClass.TECHNO, "rail_rifle", 50, 30, false, RangedWeapons::railRifle);
+        ranged(PlayerClass.BOMBER, "grenade_launcher", 20, 0, false, RangedWeapons::grenadeLauncher);
+        ranged(PlayerClass.BOMBER, "bazooka", 60, 30, false, RangedWeapons::bazooka);
         skill(PlayerClass.BOMBER, "drill_orb", 240, BomberSkills::drill);
         skill(PlayerClass.BOMBER, "blast_orb", 120, BomberSkills::blastJump);
         skill(PlayerClass.BOMBER, "mine_orb", 360, BomberSkills::mines);

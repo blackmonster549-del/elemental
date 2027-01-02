@@ -125,5 +125,19 @@
  "item.elemental.drill_orb": "Сфера бура",
  "item.elemental.blast_orb": "Сфера взрывного прыжка",
  "item.elemental.mine_orb": "Сфера мин",
- "message.elemental.class.bomber": "Ваш класс: Подрывник"
+ "message.elemental.class.bomber": "Ваш класс: Подрывник",
+ "item.elemental.flame_pistol": "Огненный пистолет",
+ "item.elemental.ember_bow": "Пепельный лук",
+ "item.elemental.water_blaster": "Водяной бластер",
+ "item.elemental.tide_crossbow": "Приливный арбалет",
+ "item.elemental.frost_bow": "Ледяной лук",
+ "item.elemental.shard_crossbow": "Осколочный арбалет",
+ "item.elemental.tesla_gun": "Тесла-пушка",
+ "item.elemental.storm_bow": "Грозовой лук",
+ "item.elemental.thorn_bow": "Шипастый лук",
+ "item.elemental.stone_sling": "Камнемёт",
+ "item.elemental.blaster": "Бластер",
+ "item.elemental.rail_rifle": "Рельсотрон",
+ "item.elemental.grenade_launcher": "Гранатомёт",
+ "item.elemental.bazooka": "Базука"
 }

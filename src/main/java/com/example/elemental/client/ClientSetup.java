@@ -5,6 +5,7 @@ import com.example.elemental.Element;
 import com.example.elemental.ElementArmor;
 import com.example.elemental.Elemental;
 import com.example.elemental.ModItems;
+import com.example.elemental.RangedWeaponItem;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.KeyMapping;
@@ -14,7 +15,9 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -76,6 +79,19 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void armor(RegisterClientExtensionsEvent event) {
+        // ружья и арбалеты держим как заряженный арбалет
+        ModItems.ITEMS.getEntries().forEach(entry -> {
+            if (entry.get() instanceof RangedWeaponItem weapon) {
+                event.registerItem(new IClientItemExtensions() {
+                    @Override
+                    public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand,
+                            ItemStack stack) {
+                        return entity.isUsingItem() && stack.getUseAnimation() == UseAnim.BOW
+                                ? HumanoidModel.ArmPose.BOW_AND_ARROW : HumanoidModel.ArmPose.CROSSBOW_HOLD;
+                    }
+                }, weapon);
+            }
+        });
         ModItems.ITEMS.getEntries().forEach(entry -> {
             if (entry.get() instanceof ElementArmor armor) {
                 event.registerItem(new IClientItemExtensions() {

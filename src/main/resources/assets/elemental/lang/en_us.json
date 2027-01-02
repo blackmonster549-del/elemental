@@ -125,5 +125,19 @@
  "item.elemental.drill_orb": "Drill Orb",
  "item.elemental.blast_orb": "Blast Jump Orb",
  "item.elemental.mine_orb": "Mine Orb",
- "message.elemental.class.bomber": "Your class: Bomber"
+ "message.elemental.class.bomber": "Your class: Bomber",
+ "item.elemental.flame_pistol": "Flame Pistol",
+ "item.elemental.ember_bow": "Ember Bow",
+ "item.elemental.water_blaster": "Water Blaster",
+ "item.elemental.tide_crossbow": "Tide Crossbow",
+ "item.elemental.frost_bow": "Frost Bow",
+ "item.elemental.shard_crossbow": "Shard Crossbow",
+ "item.elemental.tesla_gun": "Tesla Gun",
+ "item.elemental.storm_bow": "Storm Bow",
+ "item.elemental.thorn_bow": "Thorn Bow",
+ "item.elemental.stone_sling": "Stone Launcher",
+ "item.elemental.blaster": "Blaster",
+ "item.elemental.rail_rifle": "Rail Rifle",
+ "item.elemental.grenade_launcher": "Grenade Launcher",
+ "item.elemental.bazooka": "Bazooka"
 }

@@ -2,6 +2,7 @@ package com.example.elemental.client;
 
 import com.example.elemental.DaggerItem;
 import com.example.elemental.Elemental;
+import com.example.elemental.RangedWeaponItem;
 import com.example.elemental.UltimatePayload;
 import java.util.HashMap;
 import java.util.Map;
@@ -46,7 +47,7 @@ public class ClientGame {
         if (!player.onGround()) {
             if (dy > 0.08) return "jump";
             if (dy < -0.35) return "fall";
-            return MOVES.getOrDefault(player, "none");
+            return MOVES.getOrDefault(player, "none").replace("_gun", "");
         }
         if (speed > 0.23) return "run";
         if (speed > 0.03) return "walk";
@@ -65,6 +66,10 @@ public class ClientGame {
         }
         for (AbstractClientPlayer player : mc.level.players()) {
             String move = movement(player, player.getMainHandItem().getItem());
+            // с дальним оружием анимируются только ноги и корпус, руки целятся
+            if (player.getMainHandItem().getItem() instanceof RangedWeaponItem && !move.equals("none")) {
+                move = move + "_gun";
+            }
             if (!move.equals(MOVES.put(player, move))) ClientAnimations.movement(player, move);
             Swing swing = SWINGS.computeIfAbsent(player.getUUID(), k -> new Swing());
             boolean started = player.swinging && (!swing.swinging || player.swingTime < swing.time);

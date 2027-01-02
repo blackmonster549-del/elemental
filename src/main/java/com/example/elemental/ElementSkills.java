@@ -40,7 +40,7 @@ public class ElementSkills {
         }
     }
 
-    private static void soundAt(ServerPlayer player, Vec3 at, SoundEvent sound, float pitch) {
+    static void soundAt(ServerPlayer player, Vec3 at, SoundEvent sound, float pitch) {
         player.level().playSound(null, at.x, at.y, at.z, sound, SoundSource.PLAYERS, 1.5F, pitch);
     }
 
@@ -71,7 +71,7 @@ public class ElementSkills {
         e.hurtMarked = true;
     }
 
-    private static void visualBolt(ServerPlayer player, Vec3 at) {
+    static void visualBolt(ServerPlayer player, Vec3 at) {
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(player.serverLevel());
         if (bolt != null) {
             bolt.moveTo(at);
@@ -80,7 +80,7 @@ public class ElementSkills {
         }
     }
 
-    private static void arc(ServerPlayer player, Vec3 from, Vec3 to) {
+    static void arc(ServerPlayer player, Vec3 from, Vec3 to) {
         Vec3 path = to.subtract(from);
         int steps = (int) (path.length() * 4) + 1;
         for (int i = 0; i <= steps; i++) {
@@ -90,7 +90,7 @@ public class ElementSkills {
     }
 
     /** Цепная молния: перескакивает на ближайших врагов */
-    private static void chain(ServerPlayer player, LivingEntity first, float damage, int jumps) {
+    static void chain(ServerPlayer player, LivingEntity first, float damage, int jumps) {
         Set<LivingEntity> done = new HashSet<>();
         Vec3 from = player.getEyePosition().add(0, -0.3, 0);
         LivingEntity target = first;
